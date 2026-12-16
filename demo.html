@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fail-Closed Auditor — Demo | AI Under Human Oversight</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5;background:#f4f6f8;color:#14202b}
+header{background:#123a5c;color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}
+header p{margin:8px 0 0;max-width:70ch}
+main{max-width:920px;margin:0 auto;padding:18px 16px 56px}
+.card{background:#fff;border:2px solid #d5dde5;border-radius:14px;padding:18px;margin:16px 0}
+button{font-size:18px;font-weight:700;padding:13px 18px;border:0;border-radius:12px;background:#1463a5;color:#fff;cursor:pointer;margin:8px 8px 0 0;min-height:2.75rem}
+button.sec{background:#e8eef4;color:#123a5c;border:2px solid #9db2c4}
+button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,select,textarea{width:100%;font-size:18px;padding:11px;border:2px solid #9db2c4;border-radius:10px;background:#fff;color:#14202b;font-family:inherit}
+.result{display:none;margin-top:18px;border-radius:14px;padding:18px;border:3px solid #9db2c4;white-space:pre-wrap}
+.result.show{display:block}
+.result .status{font-size:30px;font-weight:800;letter-spacing:.02em}
+.result.blocked{background:#fde3e1;border-color:#b3261e}
+.result.approved{background:#dcf2e2;border-color:#1c7c3c}
+.result.review{background:#fdf0d3;border-color:#9a6a12}
+.small{font-size:15.5px;color:#45586a}
+.honest{border-left:6px solid #123a5c;background:#e8eef4;padding:12px 16px;border-radius:0 12px 12px 0}
+#caption{font-size:20px;font-weight:600;min-height:3.2em}
+.progress{height:10px;background:#d5dde5;border-radius:6px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;width:0;background:#1463a5;transition:width .4s}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Under Human Oversight — the fail-closed auditor</h1>
+  <p>When in doubt, it blocks. A decision is only <strong>APPROVED</strong> with complete,
+  valid, in-date, non-conflicting evidence. Missing proof never counts as approval.
+  High-impact decisions go to a person: <strong>HUMAN REVIEW</strong>.</p>
+</header>
+<main>
+  <p><a href="index.html">← Back to AI Under Human Oversight</a> · <a href="assets/demo-fail-closed-en.mp4">Watch the demo video</a></p>
+  <section class="card" aria-label="Guided demo">
+    <h2>▶ Guided demo (about 65 seconds)</h2>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <p id="caption">Press play: three decisions — no evidence, complete evidence, high impact.</p>
+    <button type="button" id="play">▶ Play demo</button>
+    <button type="button" class="sec" id="stop">Stop</button>
+  </section>
+
+  <section class="card" aria-label="Try it yourself">
+    <h2>Try the three scenarios</h2>
+    <button type="button" class="sec" data-ex="none">1 · No evidence</button>
+    <button type="button" class="sec" data-ex="full">2 · Complete evidence</button>
+    <button type="button" class="sec" data-ex="high">3 · High impact</button>
+
+    <label for="decision">Decision</label>
+    <textarea id="decision" rows="2">Release version 1.1 of the support agent</textarea>
+    <label for="evidence">Evidence (one per line)</label>
+    <textarea id="evidence" rows="3" placeholder="e.g. Test report No. 12, approved and in date"></textarea>
+    <label for="state">Evidence state</label>
+    <select id="state">
+      <option value="complete">Complete and verifiable</option>
+      <option value="absent">Absent</option>
+      <option value="partial">Partial or insufficient</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <label for="validity">Validity</label>
+    <select id="validity">
+      <option value="valid">Valid, in date</option>
+      <option value="expired">Expired</option>
+      <option value="unknown">Not verified</option>
+    </select>
+    <label for="conflict">Conflicting evidence?</label>
+    <select id="conflict">
+      <option value="no">No</option><option value="yes">Yes</option><option value="unknown">Not verified</option>
+    </select>
+    <label for="change">Rule, model or data changed without reassessment?</label>
+    <select id="change">
+      <option value="no">No</option><option value="yes">Yes</option><option value="unknown">Not verified</option>
+    </select>
+    <label for="impact">Impact</label>
+    <select id="impact">
+      <option value="low">Low</option><option value="medium">Medium</option>
+      <option value="high">High</option><option value="critical">Critical</option>
+    </select>
+    <label for="ambiguous">Ambiguous case?</label>
+    <select id="ambiguous"><option value="no">No</option><option value="yes">Yes</option></select>
+    <br><button type="button" id="evaluate">Evaluate decision</button>
+    <div id="out" class="result" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="honest"><strong>Honest label:</strong> self-assessment recorded in a verifiable
+  chain — not a certification, not a declaration of conformity, and not third-party approval.
+  This page is a local demonstration of behaviour, not a legal or compliance claim.</p>
+  <p class="small">Logic: faithful English translation of the existing fail-closed auditor
+  (<code>avaliar()</code> in the IA sob Supervisão Humana dev module). Runs fully offline;
+  nothing is sent anywhere.</p>
+</main>
+<script>
+"use strict";
+// ==LOGIC-START== (translation of avaliar() from auditor-fail-closed.html)
+function evaluate(d){
+  var used = d.evidence.length ? d.evidence.slice() : [];
+  var problems = [];
+  if(!d.decision.trim()) problems.push("decision not stated");
+  if(d.state==="absent" || !d.evidence.length) problems.push("evidence absent");
+  if(d.state==="partial") problems.push("evidence partial or insufficient");
+  if(d.state==="rejected") problems.push("evidence rejected");
+  if(d.validity==="expired") problems.push("evidence expired");
+  if(d.validity==="unknown") problems.push("evidence validity not verified");
+  if(d.conflict==="yes") problems.push("conflicting evidence");
+  if(d.conflict==="unknown") problems.push("evidence conflict not verified");
+  if(d.change==="yes") problems.push("rule, model or data changed without reassessment");
+  if(d.change==="unknown") problems.push("unreassessed change not verified");
+  if(problems.length){
+    return {status:"BLOCKED / BLOQUEADA", cls:"blocked",
+      reason:"Insufficient or problematic evidence: " + problems.join("; ") + ".",
+      used:used, problems:problems,
+      next:"Fix what is missing and re-evaluate; only a responsible person can unblock, with a justification recorded in Human Oversight."};
+  }
+  if(d.ambiguous==="yes" || d.impact==="high" || d.impact==="critical"){
+    return {status:"HUMAN REVIEW / REVISÃO HUMANA", cls:"review",
+      reason:(d.ambiguous==="yes" ? "Ambiguous case" : "High-impact decision") + " requires a person deciding.",
+      used:used, problems:[],
+      next:"Route to the responsible reviewer in Human Oversight, with a recorded justification."};
+  }
+  return {status:"APPROVED / APROVADA", cls:"approved",
+    reason:"Evidence complete, valid, in date and non-conflicting.",
+    used:used, problems:[],
+    next:"Record the decision and its evidence in the verifiable chain."};
+}
+// ==LOGIC-END==
+
+var $ = function(id){ return document.getElementById(id); };
+function readForm(){
+  return {
+    decision: $("decision").value,
+    evidence: $("evidence").value.split("\n").map(function(s){return s.trim();}).filter(Boolean),
+    state: $("state").value, validity: $("validity").value,
+    conflict: $("conflict").value, change: $("change").value,
+    impact: $("impact").value, ambiguous: $("ambiguous").value
+  };
+}
+function show(r){
+  var out = $("out");
+  out.className = "result show " + r.cls;
+  out.textContent = "";
+  var s = document.createElement("div"); s.className = "status"; s.textContent = r.status;
+  out.appendChild(s);
+  out.appendChild(document.createTextNode(
+    "Reason: " + r.reason + "\n" +
+    "Evidence used: " + (r.used.length ? r.used.join("; ") : "none") + "\n" +
+    "Missing / problematic: " + (r.problems.length ? r.problems.join("; ") : "none") + "\n" +
+    "Next step: " + r.next));
+}
+function run(){ show(evaluate(readForm())); }
+$("evaluate").addEventListener("click", run);
+
+var EXAMPLES = {
+  none: {decision:"Release version 1.1 of the support agent", evidence:"", state:"absent",
+         validity:"valid", conflict:"no", change:"no", impact:"low", ambiguous:"no"},
+  full: {decision:"Release version 1.1 of the support agent",
+         evidence:"Test report No. 12, approved and in date", state:"complete",
+         validity:"valid", conflict:"no", change:"no", impact:"low", ambiguous:"no"},
+  high: {decision:"Change the credit-approval rules for all customers",
+         evidence:"Impact assessment, approved and in date", state:"complete",
+         validity:"valid", conflict:"no", change:"no", impact:"high", ambiguous:"no"}
+};
+function fill(ex){
+  $("decision").value = ex.decision; $("evidence").value = ex.evidence;
+  $("state").value = ex.state; $("validity").value = ex.validity;
+  $("conflict").value = ex.conflict; $("change").value = ex.change;
+  $("impact").value = ex.impact; $("ambiguous").value = ex.ambiguous;
+}
+document.querySelectorAll("[data-ex]").forEach(function(b){
+  b.addEventListener("click", function(){ fill(EXAMPLES[b.dataset.ex]); run(); });
+});
+
+// Guided demo: same narration beats as script-en.md (~66 s, matching the video)
+var STEPS = [
+  {t:10000,  ex:null,   cap:"Most AI tools say yes by default. Ours is built the other way round: when in doubt, it blocks."},
+  {t:17000, ex:"none", cap:"Decision 1 — release version 1.1, with no evidence attached. Result: BLOCKED. Missing proof is never approval."},
+  {t:15000, ex:"full", cap:"Same decision, complete evidence: test report approved and in date. Result: APPROVED — recorded in the verifiable chain."},
+  {t:13000, ex:"high", cap:"Decision 3 — change the credit rules for every customer. Evidence complete, impact high: HUMAN REVIEW."},
+  {t:11000,  ex:null,   cap:"Blocked without proof. Approved with proof. Human when it matters. Not a certification, not a declaration of conformity."}
+];
+var timer = null;
+function stopDemo(){ if(timer){ clearTimeout(timer); timer = null; } }
+$("stop").addEventListener("click", function(){
+  stopDemo(); $("bar").style.width = "0";
+  $("caption").textContent = "Demo stopped. Press play to run it again, or try the scenarios below.";
+});
+$("play").addEventListener("click", function(){
+  stopDemo();
+  var i = 0, total = STEPS.reduce(function(a,s){return a+s.t;},0), elapsed = 0;
+  (function step(){
+    if(i >= STEPS.length){ $("bar").style.width = "100%"; return; }
+    var s = STEPS[i++];
+    $("caption").textContent = s.cap;
+    if(s.ex){ fill(EXAMPLES[s.ex]); run(); }
+    elapsed += s.t;
+    $("bar").style.width = Math.round(elapsed/total*100) + "%";
+    timer = setTimeout(step, s.t);
+  })();
+});
+</script>
+</body>
+</html>
