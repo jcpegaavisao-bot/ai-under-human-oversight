@@ -64,7 +64,7 @@
   <div class="kicker">AI Under Human Oversight</div>
   <h1>Record how your AI is governed — with evidence you can trace, not just claims you can repeat.</h1>
   <p class="lead">A self-hosted kit of SQL scripts and HTML pages that runs on <strong>your own Supabase project</strong>. It gives your team a structured, verifiable chain for systems, requirements, controls, evidence, verifications, changes and incidents — so a human can always answer: <em>what was decided, based on what evidence, and what changed since?</em></p>
-  <div class="honest"><strong>Honest label:</strong> self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval.</div>
+  <div class="honest"><strong>Honest label:</strong> self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval.<br><strong>Tested 16 Dec 2026:</strong> the rebuilt English kit passed 168/168 tests installed from its own ZIP on a local database simulating a new Supabase project — including owner isolation on the base chain. Details and limits are in the evidence section below.</div>
   <div class="hero-cta"><a class="btn light" href="#demo">Watch it block without evidence</a><a class="btn outline" href="#pricing">See pricing</a></div>
 </header>
 
@@ -87,9 +87,9 @@
     <li><strong>Requirement &amp; Control</strong> — what must hold, and the measure you put in place for it.</li>
     <li><strong>Evidence &amp; Verification</strong> — the proof you collected, and a human's recorded check of that proof (pass or fail).</li>
     <li><strong>Assurance</strong> — a recorded self-assessment summary for a version, computed from the verifications behind it — not a certificate.</li>
-    <li><strong>Change, Impact, Incident, Reassessment</strong> — when something changes or goes wrong, the chain records the impact and forces a fresh look instead of quietly going stale.</li>
+    <li><strong>Change, Impact, Incident, Reassessment</strong> — when something changes or goes wrong, the chain records the impact and the reassessment, so the fresh look is documented instead of the record quietly going stale.</li>
   </ul>
-  <p class="muted">Integrity rules live in the database itself: orphan evidence, out-of-scale values and duplicates are rejected by the schema, and access is protected by row-level security (only signed-in users read and write).</p>
+  <p class="muted">Integrity rules live in the database itself: in the tested English kit, evidence pointing to a non-existent control, invalid verification results and duplicate version codes were rejected by the schema. Access model, stated plainly: anonymous users have no grants; the base chain and the V1.1 tables are isolated by owner and role (owner / verifier / reader) in the downloadable kit (final SQL script 15, run last). In the kit retest, a signed-in stranger saw 0 rows across the chain tables and could not insert into the owner's chain. Still use a dedicated Supabase project and trusted accounts.</p>
 </section>
 
 <section>
@@ -98,12 +98,12 @@
   <div class="grid">
     <div class="item"><h3>1. Agent Governance</h3><p>Register AI agents and record their actions, so agent activity is attributable instead of anonymous.</p></div>
     <div class="item"><h3>2. Human Oversight</h3><p>Human review of recorded actions. Critical actions require a second person — the person who requested an action cannot approve their own critical action.</p></div>
-    <div class="item"><h3>3. AI Provenance</h3><p>Hash-based provenance records: if the recorded content changes, the hash no longer matches and the alteration is detected.</p></div>
+    <div class="item"><h3>3. AI Provenance</h3><p>Hash-based provenance records: if the recorded content changes, recomputing the hash no longer matches the stored hash, so the alteration is detected. A matching hash proves the content is unchanged since recording — not that the content was true.</p></div>
     <div class="item"><h3>4. Adversarial Testing</h3><p>Record attempts to break or misuse the system, and what happened, as part of the governance record.</p></div>
-    <div class="item"><h3>5. Continuous Monitoring</h3><p>Ongoing checks recorded over time, so oversight is a routine, not a one-off event.</p></div>
+    <div class="item"><h3>5. Continuous Monitoring</h3><p>Monitoring events, rules and alerts recorded over time, so oversight is a routine, not a one-off event. It records checks your team enters; it does not automatically monitor your deployed AI system.</p></div>
     <div class="item"><h3>Auditor Fail-Closed</h3><p>An automated-decision auditor with three outcomes — <strong>APPROVED</strong>, <strong>BLOCKED</strong>, or <strong>HUMAN REVIEW</strong>. Without sufficient, verifiable evidence, it blocks by default. High-impact cases are routed to a human.</p></div>
   </div>
-  <p class="muted">Roles are built in: owner, reviewer and reader. A reviewer without evidence cannot approve — the system refuses, by design.</p>
+  <p class="muted">Roles are built in for the V1.1 tables: owner, verifier and reader. In the tested kit, an auditor decision of APPROVED without evidence is blocked by a database check, and the requester of a critical action cannot record the deciding vote (separation-of-duties trigger). Two further hardening fixes — blocking a direct status change that bypasses the decision record, and rejecting an invented approval reference — are included in the kit's final SQL script and were re-tested in the kit itself on 16 Dec 2026 (part of the 168/168 battery).</p>
 </section>
 
 <section>
@@ -115,13 +115,13 @@
     <div class="item"><h3>Evidence Engine</h3><p>Attach evidence to controls and keep it linked to what it proves.</p></div>
     <div class="item"><h3>Assurance Graph</h3><p>See how requirements, controls, evidence and verifications connect.</p></div>
     <div class="item"><h3>Change Engine</h3><p>Record changes with impact assessment, risk register and incident deadlines.</p></div>
-    <div class="item"><h3>Assessment Engine</h3><p>Run assessments; an overdue deadline blocks issuing an assurance record.</p></div>
+    <div class="item"><h3>Assessment Engine</h3><p>Run assessments from chain coverage; an open, overdue incident deadline makes the page recommend “do not issue now” (the guard is in the page recommendation, not a database block).</p></div>
     <div class="item"><h3>Gap Analysis</h3><p>Find requirements without controls, controls without evidence, evidence without verification.</p></div>
     <div class="item"><h3>Reports</h3><p>Summaries of the chain you can share with your team or clients.</p></div>
-    <div class="item"><h3>Audit Trail</h3><p>A hash-chained audit log of who did what, and when.</p></div>
-    <div class="item"><h3>Security HARD</h3><p>Hardening checks for your project's access configuration.</p></div>
+    <div class="item"><h3>Audit Trail</h3><p>A hash-chained audit log of who did what, and when — 14 audit triggers in the tested kit, with the audit table restricted to SELECT for signed-in users after hardening.</p></div>
+    <div class="item"><h3>Security HARD</h3><p>Hardening checks for your project's access configuration. It is a configuration checklist page, not a penetration test.</p></div>
     <div class="item"><h3>OSCAL Export</h3><p>Export records in OSCAL 1.1.2 format for tooling that speaks OSCAL.</p></div>
-    <div class="item"><h3>QR Verification</h3><p>A QR seal that points to the chain behind a version, so anyone can check what the record actually contains.</p></div>
+    <div class="item"><h3>QR Verification</h3><p>A QR seal summarising the chain behind a version, with a checksum that breaks if the sealed counts are tampered with. Honest limit: a checksum is not a digital signature — the strong check is comparing the seal against the live database.</p></div>
   </div>
   <p>Complete also includes the <strong>crosswalk library</strong> — 38 controls mapped as a <em>reference</em> across frameworks such as ISO/IEC 42001 Annex A, NIST, the EU AI Act and Brazil's LGPD, importable into the Requirement Engine — and a worked <strong>credit-analysis case</strong> in three steps: a first version that fails its checks (50%, “do not issue yet”), then a corrected version that passes (100%) with a limited assurance record issued. The case shows the chain saying “no” before it ever says “yes”.</p>
   <div class="callout"><strong>Reference, not conformity:</strong> the crosswalk is a mapping aid to help you organise requirements. Using it does not make your system conformant with the EU AI Act, LGPD, ISO/IEC 42001 or any other framework, and this kit makes no such promise.</div>
@@ -135,7 +135,7 @@
     <li>Run the SQL scripts in the order given in the installation guide — tables, row-level security, integrity rules, audit log and the supporting libraries.</li>
     <li>Create the access user(s) and expose the tables through the Data API, as the guide shows.</li>
     <li>Open the included pages (V1.1 page in both editions; the 12 module pages in Complete), set your project URL where the guide indicates, and sign in.</li>
-    <li>Load the worked example (a chatbot case in Core; the credit case in Complete) and run the included integrity tests — the database should block every attempt to break the chain.</li>
+    <li>Load the worked example (a chatbot case in Core; the credit case in Complete) and run the included integrity tests — in our 16 Dec 2026 installation test, the 5 “blocked as expected” integrity attempts were refused by the database.</li>
   </ol>
   <p class="muted">You should be comfortable copying SQL into the Supabase SQL Editor and following a written guide. This is a technical kit, not a no-code SaaS product.</p>
 </section>
@@ -149,17 +149,22 @@
 </section>
 
 <section id="evidence">
-  <h2>Tested, not just described</h2>
-  <p>We apply the same rule to ourselves that the product applies to you: no claim without evidence. The current build was put through a full test battery — installation, functional flow, permissions, isolation between owners, privilege-escalation attempts, self-approval attempts, the fail-closed auditor and a tampered QR seal.</p>
+  <h2>Tested, not just described — exactly what was proven, and where</h2>
+  <p>We apply the same rule to ourselves that the product applies to you: no claim without evidence, and no evidence stretched beyond where it was actually run. All results below are from 16 December 2026, tested by us. There has been <strong>no external audit and no paying customer yet</strong> — this is our own test evidence, labelled as such.</p>
   <div class="proof">
-    <div class="stat"><div class="num">139/139</div><div>tests passed in the full battery (local database simulating Supabase)</div></div>
-    <div class="stat"><div class="num">0 rows</div><div>visible to a signed-in stranger: owner isolation on the base chain, verified in production</div></div>
-    <div class="stat"><div class="num">Blocked</div><div>critical self-approval and invented approval references are refused by the database</div></div>
-    <div class="stat"><div class="num">35/35</div><div>English-kit installation tests, including access-hardening checks</div></div>
+    <div class="stat"><div class="num">168/168</div><div>tests passed installing the rebuilt English kit from its own ZIP (local PostgreSQL simulating a new Supabase project): SQL 01–15 + credit case, 32 tables with row-level security, anonymous role with 0 grants, crosswalk readable (38 controls), auditor APPROVED without evidence blocked</div></div>
+    <div class="stat"><div class="num">50% → 100%</div><div>worked credit case in the kit: version 1.0.0 fails at 1/2 requirements (“do not issue yet”), corrected 1.0.1 passes 2/2 with a limited assurance record</div></div>
+    <div class="stat"><div class="num">22/22</div><div>stranger tests passed in the kit retest: a signed-in stranger saw 0 rows on the 15 populated chain/audit tables and could not insert into the owner's chain; reader read-only and verifier checks also passed (12/12 role tests)</div></div>
+    <div class="stat"><div class="num">15/15</div><div>separation-of-duties hardening tests passed in the kit: direct status change bypassing the decision record blocked, invented or other-agent approval reference refused, critical action with a real approval accepted</div></div>
   </div>
-  <p class="muted">Honest scope: most tests run on a local database simulating Supabase; owner isolation was additionally verified against the production project. Test evidence supports the claims above — it is not a certification and does not guarantee your installation will be error-free.</p>
-  <h3>EU AI Act evidence pack (summary)</h3>
-  <p>Complete includes a reference mapping that connects EU AI Act obligations to the evidence this system records — obligation → record in the chain → how to demonstrate it → honest gap. It covers, among others, record-keeping, human oversight, transparency and post-market monitoring themes, and it states plainly what the kit does <strong>not</strong> provide: no conformity assessment, no CE marking, no EU registration, no accuracy or bias testing, and no ready-made Annex IV technical documentation, FRIA or quality-management system. It is an evidence organiser, not a conformity shortcut.</p>
+  <ul>
+    <li><strong>In the downloadable English kit, proven by the 168/168 retest:</strong> all 15 SQL scripts run in guide order on a fresh simulated project (script 15, owner isolation + hardening, runs last and refuses to run before you create your account); duplicate versions, orphan evidence and invalid results are rejected; the fail-closed auditor refuses APPROVED without evidence at database level; signed-in users cannot TRUNCATE the hardened tables; verifications and assurances are append-only.</li>
+    <li><strong>Page-level tests:</strong> 46/46 simulated functional tests of the corrected Dashboard, Assurance Graph and Evidence pages (simulated data feed, not a live Supabase login).</li>
+    <li><strong>Not yet in the downloadable kit:</strong> the invite-by-screen flow (26/26 tests in the development environment: hashed single-use token, 7-day expiry, wrong-e-mail acceptance refused). We will only claim it as a kit feature once it is packaged and re-tested in the kit itself.</li>
+    <li><strong>Honest scope:</strong> installation and battery tests ran on a local database simulating Supabase (same roles and default privileges), not on a live Supabase project of a customer. Test evidence supports the claims above — it is not a certification and does not guarantee your installation will be error-free.</li>
+  </ul>
+  <h3>EU AI Act evidence pack (draft reference mapping)</h3>
+  <p>We have prepared a draft reference mapping that connects EU AI Act obligations to the evidence this system records — obligation → record in the chain → how to demonstrate it → honest gap. It covers, among others, record-keeping, human oversight, transparency and post-market monitoring themes, and it states plainly what the kit does <strong>not</strong> provide: no conformity assessment, no CE marking, no EU registration, no accuracy or bias testing, and no ready-made Annex IV technical documentation, FRIA or quality-management system. It is an evidence organiser, not a conformity shortcut. It <strong>is included in the Complete kit</strong> as a draft reference document (<em>evidence-pack-eu-ai-act.md</em>), with the same honest label.</p>
 </section>
 
 <section id="pricing">
@@ -197,7 +202,7 @@
       <div class="placeholder-note">Checkout not connected yet — this button is a placeholder and does not lead to a payment page.</div>
     </div>
   </div>
-  <p class="muted">Two ways to buy: monthly (€29 Core / €59 Complete) with support and updates while subscribed, or one-time (US$99 Core / US$199 Complete) for the kit as described. Your Supabase account and any costs of your own infrastructure are separate and remain yours. Cancellation, support and refund terms will be shown at checkout before payment.</p>
+  <p class="muted">Two ways to buy: monthly (€29 Core / €59 Complete) with support and updates while subscribed, or one-time (US$99 Core / US$199 Complete) for the kit as described. The licence is per organisation; Complete permits agencies and consultants to use the kit for their clients. Prices exclude VAT/sales tax; Paddle, as merchant of record, will show the final total including applicable taxes before payment. First purchases include a 14-day voluntary refund window. Your Supabase account and any costs of your own infrastructure are separate and remain yours. Support: <a href="mailto:jcpegaavisao@gmail.com">jcpegaavisao@gmail.com</a>, in English or Portuguese, with a response target of two business days. Full cancellation, support and refund terms will be shown at checkout before payment.</p>
 </section>
 
 <section id="limits">
@@ -206,7 +211,10 @@
     <li><strong>Not a certification.</strong> Nothing in this kit certifies your system, declares conformity with the EU AI Act, LGPD, ISO/IEC 42001 or any other law or standard, or replaces legal advice, an external audit, or a full governance platform.</li>
     <li><strong>No promised outcome.</strong> The kit records and checks your governance evidence; it cannot guarantee that a regulator, client or auditor will accept your records, or any business result.</li>
     <li><strong>Self-hosted and technical.</strong> Installation is SQL scripts plus a written guide on your own Supabase project. There is no hosted version and no done-for-you setup included.</li>
-    <li><strong>Team invites:</strong> an invitation flow (hashed token, 7-day expiry, e-mail check on acceptance) is built and tested in our development environment; until it ships in the kit, adding team members remains a guided manual step in your Supabase project.</li>
+    <li><strong>Team invites:</strong> an invitation flow (hashed single-use token, 7-day expiry, e-mail check on acceptance; 26/26 development tests) is built and tested in our development environment; until it ships in the kit, adding team members remains a guided manual step in your Supabase project.</li>
+    <li><strong>Current kit access model:</strong> owner/role isolation (owner / verifier / reader) covers the base chain and the V1.1 tables once you run the final SQL script 15 in guide order, after creating your account. If you skip script 15, the earlier permissive policies remain — so do not skip it, and still use a dedicated project with trusted accounts.</li>
+    <li><strong>Hardening found by our own testing:</strong> two separation-of-duties bypasses found on 16 Dec 2026 (direct status change bypassing the decision record; invented approval reference on a critical action) are fixed in the kit's script 15 and re-tested in the kit itself (15/15). Testing was on a local simulation of Supabase, not a live customer project.</li>
+    <li><strong>No external audit, no customers yet:</strong> every test number on this page is our own testing, dated 16 Dec 2026. Nobody independent has audited this system, and no customer installation has proven it in the field yet.</li>
     <li><strong>Still evolving.</strong> Offline-first operation and broader interoperability are specified, not implemented. What is described above is what the kit contains today; future versions may change.</li>
     <li><strong>Evidence quality is yours.</strong> The chain proves that a record exists and is linked; it cannot prove that the evidence you attached is true. Human verification still matters — that is the point of the product.</li>
   </ul>
@@ -229,8 +237,9 @@
 </main>
 
 <footer>
-  <p><strong>AI Under Human Oversight</strong> — Core €29/month or US$99 one-time / Complete €59/month or US$199 one-time. Prices shown are the approved Europe launch prices for this English edition; checkout is not connected on this page yet (buttons are placeholders).</p>
+  <p><strong>AI Under Human Oversight</strong> — Core €29/month or US$99 one-time / Complete €59/month or US$199 one-time. Prices shown exclude VAT/sales tax and are the approved Europe launch prices for this English edition; checkout is not connected on this page yet (buttons are placeholders).</p>
   <p>Honest label: self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval. This kit does not promise certification, regulatory conformity (including EU AI Act or LGPD), or any business result.</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="refunds.html">Refund &amp; Cancellation Policy</a></p>
 </footer>
 
 </body>
