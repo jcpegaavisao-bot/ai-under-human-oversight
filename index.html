@@ -37,7 +37,7 @@
   .plan .price{font-size:2.2rem;font-weight:800;margin:.15em 0}
   .plan .price small{font-size:.95rem;font-weight:600;color:var(--muted)}
   .plan ul{padding-left:1.2em}
-  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;margin-top:10px}
+  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;margin-top:10px}
   .btn.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent)}
   .placeholder-note{font-size:.85rem;color:var(--muted);margin-top:8px}
   .callout{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:16px 18px}
@@ -58,14 +58,14 @@
 </head>
 <body>
 <nav aria-label="Main">
-  <a href="#video">Video</a><a href="#chain">The chain</a><a href="#demo">Demo</a><a href="#evidence">Evidence pack</a><a href="#pricing">Pricing</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a>
+  <a href="#video">Video</a><a href="#chain">The chain</a><a href="#demo">Demo</a><a href="#evidence">Evidence pack</a><a href="#pricing">Editions</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a>
 </nav>
 <header>
   <div class="kicker">AI Under Human Oversight</div>
   <h1>Record how your AI is governed — with evidence you can trace, not just claims you can repeat.</h1>
   <p class="lead">A self-hosted kit of SQL scripts and HTML pages that runs on <strong>your own Supabase project</strong>. It gives your team a structured, verifiable chain for systems, requirements, controls, evidence, verifications, changes and incidents — so a human can always answer: <em>what was decided, based on what evidence, and what changed since?</em></p>
   <div class="honest"><strong>Honest label:</strong> self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval.<br><strong>Tested 16 Dec 2026:</strong> the rebuilt English kit passed 168/168 tests installed from its own ZIP on a local database simulating a new Supabase project — including owner isolation on the base chain. Details and limits are in the evidence section below.</div>
-  <div class="hero-cta"><a class="btn light" href="#demo">Watch it block without evidence</a><a class="btn outline" href="#pricing">See pricing</a></div>
+  <div class="hero-cta"><a class="btn light" href="#demo">Watch it block without evidence</a><a class="btn outline" href="#pricing">See editions</a></div>
 </header>
 
 <main>
@@ -81,6 +81,13 @@
   <p>Your AI made a decision — who proves it was under human control? This short video walks through the verifiable chain, the fail-closed auditor, second-person approval for critical actions, the proven isolation tests, the QR seal and our honest label.</p>
   <video controls preload="metadata" playsinline style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" src="assets/system-explained-en.mp4"></video>
   <p class="muted" style="text-align:center">Evidence before you claim. Self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval.</p>
+</section>
+
+<section id="shield">
+  <h2>The shield: every package, explained</h2>
+  <p>Your AI decides. Who proves it? This short film walks through the verifiable chain, the Core and Complete kits, the Sales Audit pilot and the copilot built under human oversight — AI suggests, a person approves, everything is recorded.</p>
+  <video controls preload="metadata" playsinline style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" src="assets/shield-reel-en.mp4"></video>
+  <p class="muted" style="text-align:center">Self-assessment recorded in the verifiable chain — not a certification, not a declaration of conformity and not third-party approval. No external audit yet.</p>
 </section>
 
 <section id="chain">
@@ -179,7 +186,7 @@
   <div class="plans">
     <div class="plan">
       <h3>Core</h3>
-      <div class="price">€29 <small>/month</small> · US$99 <small>one-time</small></div>
+      <div class="price">Monthly or one-time</div><p class="muted">Final price and applicable taxes are shown in the secure Paddle checkout before you pay.</p>
       <p>The verifiable chain itself, operated through your database, plus the V1.1 page.</p>
       <ul>
         <li>SQL scripts for the full chain (tables, indexes, row-level security, integrity rules)</li>
@@ -189,13 +196,12 @@
         <li>Worked chatbot example, traceability query, integrity tests and final validation</li>
         <li>V1.1 page: Agent Governance, Human Oversight, AI Provenance, Adversarial Testing, Continuous Monitoring + Auditor Fail-Closed</li>
       </ul>
-      <!-- PLACEHOLDER: replace href="#" with the real checkout link only after approval. Do not publish as-is. -->
-      <a class="btn secondary" href="#" aria-disabled="true" title="Checkout not connected yet">Get Core — €29/mo or US$99</a>
-      <div class="placeholder-note">Checkout not connected yet — this button is a placeholder and does not lead to a payment page.</div>
+      <button class="btn secondary paddle-buy" type="button" data-price-id="pri_01ma4yb0p5vsnq7e48vkvwrwgm">Get Core — monthly</button>
+      <button class="btn secondary paddle-buy" type="button" data-price-id="pri_01ma4yc03g218eme3k0569q13d">Get Core — one-time</button>
     </div>
     <div class="plan featured">
       <h3>Complete</h3>
-      <div class="price">€59 <small>/month</small> · US$199 <small>one-time</small></div>
+      <div class="price">Monthly or one-time</div><p class="muted">Final price and applicable taxes are shown in the secure Paddle checkout before you pay.</p>
       <p>Everything in Core, plus the full set of module pages and the worked credit case.</p>
       <ul>
         <li>Everything in Core</li>
@@ -204,12 +210,11 @@
         <li>Worked credit-analysis case in 3 steps (fail first, then corrected pass)</li>
         <li>OSCAL 1.1.2 export</li>
       </ul>
-      <!-- PLACEHOLDER: replace href="#" with the real checkout link only after approval. Do not publish as-is. -->
-      <a class="btn" href="#" aria-disabled="true" title="Checkout not connected yet">Get Complete — €59/mo or US$199</a>
-      <div class="placeholder-note">Checkout not connected yet — this button is a placeholder and does not lead to a payment page.</div>
+      <button class="btn paddle-buy" type="button" data-price-id="pri_01ma4yec4xegs1fh7db6meamq7">Get Complete — monthly</button>
+      <button class="btn paddle-buy" type="button" data-price-id="pri_01ma4yf9espnx8ravnvv1581fw">Get Complete — one-time</button>
     </div>
   </div>
-  <p class="muted">Two ways to buy: monthly (€29 Core / €59 Complete) with support and updates while subscribed, or one-time (US$99 Core / US$199 Complete) for the kit as described. The licence is per organisation; Complete permits agencies and consultants to use the kit for their clients. Prices exclude VAT/sales tax; Paddle, as merchant of record, will show the final total including applicable taxes before payment. First purchases include a 14-day voluntary refund window. Your Supabase account and any costs of your own infrastructure are separate and remain yours. Support: <a href="mailto:jcpegaavisao@gmail.com">jcpegaavisao@gmail.com</a>, in English or Portuguese, with a response target of two business days. Full cancellation, support and refund terms will be shown at checkout before payment.</p>
+  <p class="muted">Two ways to buy: monthly, with support and updates while subscribed, or one-time for the kit as described. The licence is per organisation; Complete permits agencies and consultants to use the kit for their clients. Prices are shown in the secure Paddle checkout and exclude VAT/sales tax until Paddle, as merchant of record, shows the final total including applicable taxes before payment. First purchases include a 14-day voluntary refund window. Your Supabase account and any costs of your own infrastructure are separate and remain yours. Support: <a href="mailto:jcpegaavisao@gmail.com">jcpegaavisao@gmail.com</a>, in English or Portuguese, with a response target of two business days.</p><p class="muted" id="checkout-status" role="status"></p>
 </section>
 
 <section id="limits">
@@ -244,10 +249,25 @@
 </main>
 
 <footer>
-  <p><strong>AI Under Human Oversight</strong> — Core €29/month or US$99 one-time / Complete €59/month or US$199 one-time. Prices shown exclude VAT/sales tax and are the approved Europe launch prices for this English edition; checkout is not connected on this page yet (buttons are placeholders).</p>
+  <p><strong>AI Under Human Oversight</strong> — Core and Complete, monthly or one-time. Final prices and applicable taxes are shown in the secure Paddle checkout before payment.</p>
   <p>Honest label: self-assessment recorded in a verifiable chain — not a certification, not a declaration of conformity, and not third-party approval. This kit does not promise certification, regulatory conformity (including EU AI Act or LGPD), or any business result.</p>
   <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="refunds.html">Refund &amp; Cancellation Policy</a></p>
 </footer>
 
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // Public client-side token only (live_...). Never put a Paddle API key here.
+  const PADDLE_CLIENT_TOKEN = "live_a385aaba736ca84983913cd265b";
+  const statusEl = document.getElementById("checkout-status");
+  const ready = PADDLE_CLIENT_TOKEN.startsWith("live_") && window.Paddle;
+  if (ready) { Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN }); }
+  document.querySelectorAll(".paddle-buy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (!ready) { statusEl.textContent = "Checkout is being connected. Please contact jcpegaavisao@gmail.com and we will help you directly."; return; }
+      Paddle.Checkout.open({ items: [{ priceId: btn.dataset.priceId, quantity: 1 }], settings: { displayMode: "overlay", theme: "light", locale: "en", successUrl: "https://jcpegaavisao-bot.github.io/ai-under-human-oversight/thank-you.html" } });
+    });
+  });
+</script>
 </body>
 </html>
